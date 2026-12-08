@@ -1,31 +1,28 @@
 class Solution {
     public int minEatingSpeed(int[] piles, int h) {
-        int l = 1;
-        int r = 0;
-        for(int p:piles){
-            r = Math.max(p,r);
+        int high = 0;
+        int low = 1;
+        for(int i=0;i<piles.length;i++){
+            high = Math.max(piles[i],high);
         }
-        int ans = 0;
-        while(l<=r){
-            int mid = l + (r-l)/2;
-            if(can(mid,piles,h)){
+        int ans = high;
+        while(low<=high){
+            int mid = low+(high-low)/2;
+            if(can(h,piles,mid)){
                 ans = mid;
-                r = mid-1;
+                high = mid-1;
             }else{
-                l = mid+1;
+                low = mid+1;
             }
         }
         return ans;
     }
-    boolean can(int mid,int[] piles,int h){
-        long cnt = 0;
-        for(int p:piles){
-            if(mid>=p){
-                cnt++;
-            }else{
-                cnt += (long) (p + mid - 1) / mid;
-            }
+    public static boolean can(int h,int[] piles,int k){
+        long ans = 0;
+        int n = piles.length;
+        for(int i=0;i<n;i++){
+            ans += (piles[i]+k-1)/k;
         }
-        return cnt<=h;
+        return h>=ans;
     }
 }
