@@ -1,34 +1,33 @@
 class Solution {
     public int shipWithinDays(int[] weights, int days) {
         int l = 0;
-        int r = 0;
-        for(int e:weights){
-            r+=e;
-            l = Math.max(e,l);
+        int h = 0;
+        for(int i=0;i<weights.length;i++){
+            h+=weights[i];
+            l = Math.max(weights[i],l);
         }
-        int ans = 0;
-        while(l<=r){
-            int mid = l + (r-l)/2;
-            if(can(mid,days,weights)){
+        int ans = h;
+        while(l<=h){
+            int mid = l + (h-l)/2;
+            if(can(weights,days,mid)){
                 ans = mid;
-                r = mid-1;
+                h = mid-1;
             }else{
                 l = mid+1;
             }
         }
         return ans;
     }
-    boolean can(int mid,int days,int[] weights){
-        int cnt = 1;
+    public static boolean can(int[] w,int d,int m){
         int sum = 0;
-        for(int e:weights){
-            if(sum + e <= mid){
-                sum+=e;
-            }else{
+        int cnt = 1;
+        for(int i=0;i<w.length;i++){
+            if(sum+w[i]>m){
+                sum = 0;
                 cnt++;
-                sum = e;
             }
+            sum+=w[i];
         }
-        return cnt<=days;
+        return cnt<=d;
     }
 }
