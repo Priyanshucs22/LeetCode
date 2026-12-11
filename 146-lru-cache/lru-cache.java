@@ -1,37 +1,63 @@
 class LRUCache {
-    ArrayList<int[]> l = new ArrayList<>();
-    int size = 0;
+    class Node{
+        int key;
+        int val;
+        Node next;
+        Node prev;
+        Node(int key,int val){
+            this.key = key;
+            this.val = val;
+            this.next = null;
+            this.prev = null;
+        }
+    }
+
+    Node head = new Node(-1,-1);
+    Node tail = new Node(-1,-1);
+    int size;
+    HashMap<Integer,Node> map = new HashMap<>();
     public LRUCache(int capacity) {
-        size = capacity;
+        this.size = capacity;
+        head.next = tail;
+        tail.prev = head;
     }
     
     public int get(int key) {
-        for(int i=0;i<l.size();i++){
-            if(l.get(i)[0] == key){
-                int val = l.get(i)[1];
-                l.remove(i);
-                l.add(new int[]{key,val});
-                return val;
-            }
+        if(map.isEmpty() || !map.containsKey(key)){
+            return -1;
         }
-        return -1;
+        Node node = map.get(key);
+        remove(node);
+        move(node);
+        return node.val;
     }
-    
+    public void remove(Node node){
+        node.prev.next = node.next;
+        node.next.prev = node.prev;
+    }
+    public void move(Node node){
+        node.next = head.next;
+        head.next.prev = node;
+        node.prev = head;
+        head.next = node;
+    }
     public void put(int key, int value) {
-        if(!l.isEmpty()){
-            for(int i=0;i<l.size();i++){
-                if(l.get(i)[0] == key){
-                    l.remove(i);
-                    l.add(new int[]{key, value});
-                    return ;
-                }
-            }
+        if(map.containsKey(key)){
+            Node node = map.get(key);
+            remove(node);
+            node.val = value;
+            move(node);
+            map.put(key,node);
+            return;
         }
-        l.add(new int[]{key,value});
-        if(l.size()>size){
-            l.remove(0);
+        if(size==map.size()){
+            Node rem = tail.prev;
+            remove(rem);
+            map.remove(rem.key);
         }
-        return ;
+        Node node = new Node(key,value);
+        map.put(key,node);
+        move(node);
     }
 }
 
