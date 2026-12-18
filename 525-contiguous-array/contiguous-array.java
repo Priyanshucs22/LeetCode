@@ -1,17 +1,23 @@
 class Solution {
     public int findMaxLength(int[] nums) {
-        HashMap<Integer,Integer> map = new HashMap<>();
-        map.put(0,-1);
+        int n = nums.length;
+        int[] firstSeen = new int[2 * n+1];
+        Arrays.fill(firstSeen, -2); 
+        firstSeen[n] = -1;
         int cur = 0;
         int max = 0;
-        for(int i=0;i<nums.length;i++){
-            cur += nums[i]==0?-1:1;
-            if(map.containsKey(cur)){
-                max = Math.max(max,i-map.get(cur));
+
+        for (int i = 0; i < n; i++) {
+            cur += nums[i] == 0 ? -1 : 1;
+            int idx = cur + n;
+
+            if (firstSeen[idx] != -2) {
+                max = Math.max(max, i - firstSeen[idx]);
+            } else {
+                firstSeen[idx] = i;
             }
-            else map.put(cur,i);
         }
+
         return max;
-        
     }
 }
