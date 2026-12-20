@@ -1,10 +1,8 @@
 class Solution {
     int[] parent;
-    int[] rank;
     public int[] findRedundantConnection(int[][] edges) {
         int n = edges.length;
         parent = new int[n];
-        rank = new int[n];
         for(int i=0;i<n;i++) parent[i] = i;
         int[] ans = new int[2];
         for(int[] ed:edges){
@@ -28,15 +26,6 @@ class Solution {
         return parent[x];
     }
     public void union(int p1,int p2){
-        if(rank[p1] > rank[p2]){
-            parent[p2] = p1;
-        }
-        else if(rank[p1] < rank[p2]){
-            parent[p1] = p2;
-        }
-        else{
-            parent[p1] = p2;
-            rank[p2]++;
-        }
+        parent[p1] = p2;
     }
 }
